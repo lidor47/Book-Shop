@@ -13,8 +13,8 @@ function render() {
                 <td>${book.price}</td>
                 <td>
                     <button class="read-btn" onclick="onRead()">Read</button>
-                    <button class="update-btn" onclick="onUpdate()">Update</button>
-                    <button class="delete-btn" onclick="onDelete()">Delete</button>
+                    <button class="update-btn" onclick="onUpdateBook(this)">Update</button>
+                    <button class="delete-btn" onclick="onRemoveBook(this)">Delete</button>
                 </td>
             </tr>`
     })
