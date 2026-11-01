@@ -5,11 +5,26 @@
 body {
     background-color: rgb(253, 254, 255);
     margin: 0;
-    text-align: center;
 }
 
-table,
-th,
-td {
+table {
+    /* border: 1px solid black; */
+    border-collapse: collapse;
+}
+
+
+th {
+    background-color: rgba(173, 172, 172, 0.342);
+    color: rgb(28, 173, 173);
+    text-align: left;
+}
+
+td,
+th {
     border: 1px solid black;
+    padding: 8px 10px;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #e8e8e8;
 }
