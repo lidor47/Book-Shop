@@ -1,13 +1,20 @@
 'use strict'
 var gBooks
-// getBooks()
+const STORAGE_KEY = 'bookDB'
+
+
 function getBooks() {
+
     if (!gBooks) {
-        gBooks = [
-            getBook('The adventures of Lori Ipsi', 120, 'img/lori-ipsi.jpg'),
-            getBook('World Atlas', 300, 'img/World Atlas.jpg'),
-            getBook('Zorba the Greek', 87, 'img/Zorba the Greek.jpg')
-        ]
+        gBooks = loadFromStorage(STORAGE_KEY)
+        if (!gBooks || !gBooks.length) {
+            gBooks = [
+                getBook('The adventures of Lori Ipsi', 120, 'img/lori-ipsi.jpg'),
+                getBook('World Atlas', 300, 'img/World Atlas.jpg'),
+                getBook('Zorba the Greek', 87, 'img/Zorba the Greek.jpg')
+            ]
+            _saveBooks()
+        }
     }
     return gBooks
 }
@@ -24,6 +31,8 @@ function getBook(txt, price, imgUrl) {
 function removeBook(bookId) {
     const bookIdx = gBooks.findIndex(book => book.id === bookId)
     if (bookIdx !== -1) gBooks.splice(bookIdx, 1)
+
+    _saveBooks()
 }
 
 function updatePrice(bookId, newPrice) {
@@ -32,13 +41,21 @@ function updatePrice(bookId, newPrice) {
         const book = gBooks[bookIdx]
         book.price = newPrice
     }
+
+    _saveBooks()
 }
 
 function addBook(txt, price) {
     gBooks.push(getBook(txt, price))
+
+    _saveBooks()
 }
 
 function readBook(bookId) {
     const book = gBooks.find(book => book.id === bookId)
     return book
+}
+
+function _saveBooks() {
+    saveToStorage(STORAGE_KEY, gBooks)
 }
