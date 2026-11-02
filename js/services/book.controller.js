@@ -12,7 +12,7 @@ function render() {
                 <td>${book.title}</td>
                 <td>${book.price}</td>
                 <td>
-                    <button class="read-btn" onclick="onRead()">Read</button>
+                    <button class="read-btn" data-id="${book.id}" onclick="onReadBook(this)">Read</button>
                     <button class="update-btn" data-id="${book.id}" onclick="onUpdateBook(this)">Update</button>
                     <button class="delete-btn" data-id="${book.id}" onclick="onRemoveBook(this)">Delete</button>
                 </td>
@@ -48,4 +48,24 @@ function onAddBook() {
             render()
         }
     }
+}
+
+function onReadBook(elBtn) {
+    const book = readBook(elBtn.dataset.id)
+    // console.log('book for read: ', book)
+    // const bookModal = JSON.stringify(book, null, 2)
+    // console.log('obj book: ', bookModal)
+    // document.querySelector('.details').textContent = bookModal
+    document.querySelector('.details h2').textContent = book.title
+    document.querySelector('.details p').textContent += book.price
+    document.querySelector('.details img').src = book.imgUrl
+
+    const elModal = document.querySelector('.modal')
+    elModal.classList.add('open')
+
+}
+
+function closeModal() {
+    const elModal = document.querySelector('.modal.open')
+    elModal.classList.remove('open')
 }

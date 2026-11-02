@@ -28,3 +28,53 @@ th {
 tbody tr:nth-child(even) {
     background-color: #e8e8e8;
 }
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 10;
+}
+
+.modal.open {
+    display: grid;
+    place-items: center;
+}
+
+.modal-content {
+    position: relative;
+    width: 70vw;
+    max-width: 400px;
+    min-height: 200px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.close-btn {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.details {
+    display: grid;
+    place-items: center;
+    gap: 0.35rem;
+}
+
+.details h2,
+.details p {
+    margin: 4px 0;
+}
+
+.details img {
+    max-width: 20%;
+    max-height: 20vh;
+    height: auto;
+}

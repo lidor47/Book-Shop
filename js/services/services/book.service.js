@@ -4,9 +4,9 @@ var gBooks
 function getBooks() {
     if (!gBooks) {
         gBooks = [
-            getBook('The adventures of Lori Ipsi', 120, 'lori-ipsi.jpg'),
-            getBook('World Atlas', 300, 'World Atlas.jpg'),
-            getBook('Zobra the Greek', 87, 'Zobra the Greek.jpg')
+            getBook('The adventures of Lori Ipsi', 120, 'img/lori-ipsi.jpg'),
+            getBook('World Atlas', 300, 'img/World Atlas.jpg'),
+            getBook('Zorba the Greek', 87, 'img/Zorba the Greek.jpg')
         ]
     }
     return gBooks
@@ -36,4 +36,9 @@ function updatePrice(bookId, newPrice) {
 
 function addBook(txt, price) {
     gBooks.push(getBook(txt, price))
+}
+
+function readBook(bookId) {
+    const book = gBooks.find(book => book.id === bookId)
+    return book
 }
