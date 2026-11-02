@@ -57,7 +57,7 @@ function onReadBook(elBtn) {
     // console.log('obj book: ', bookModal)
     // document.querySelector('.details').textContent = bookModal
     document.querySelector('.details h2').textContent = book.title
-    document.querySelector('.details p').textContent += book.price
+    document.querySelector('.details p').textContent = `price: ${book.price}`
     document.querySelector('.details img').src = book.imgUrl
 
     const elModal = document.querySelector('.modal')
