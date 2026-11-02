@@ -37,6 +37,15 @@ function onUpdateBook(elBtn) {
         updatePrice(elBtn.dataset.id, +newPrice)
         render()
     }
+}
 
-
+function onAddBook() {
+    const bookTitle = prompt('Enter The Name Of Your Book')
+    if (bookTitle !== null && bookTitle.trim() !== '') {
+        const price = prompt('Enter Your Price:')
+        if (price !== null && !isNaN(price) && price.trim() !== '') {
+            addBook(bookTitle, +price)
+            render()
+        }
+    }
 }

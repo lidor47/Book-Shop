@@ -33,3 +33,7 @@ function updatePrice(bookId, newPrice) {
         book.price = newPrice
     }
 }
+
+function addBook(txt, price) {
+    gBooks.push(getBook(txt, price))
+}
