@@ -1,4 +1,6 @@
 'use strict'
+var gMessageTimeOut
+
 
 function onInit() {
     render()
@@ -27,6 +29,8 @@ function onRemoveBook(elBtn) {
     removeBook(elBtn.dataset.id)
 
     render()
+    showSuccessMessage('The book was removed successfully.')
+
 }
 
 function onUpdateBook(elBtn) {
@@ -36,6 +40,7 @@ function onUpdateBook(elBtn) {
     if (newPrice !== null && !isNaN(newPrice) && newPrice.trim() !== '') {
         updatePrice(elBtn.dataset.id, +newPrice)
         render()
+        showSuccessMessage('The book was updated successfully.')
     }
 }
 
@@ -46,6 +51,7 @@ function onAddBook() {
         if (price !== null && !isNaN(price) && price.trim() !== '') {
             addBook(bookTitle, +price)
             render()
+            showSuccessMessage('The book was added successfully.')
         }
     }
 }
@@ -81,4 +87,15 @@ function onClear() {
     elInput.value = ''
 
     render()
+}
+
+function showSuccessMessage(txt) {
+    if (gMessageTimeOut) clearTimeout(gMessageTimeOut)
+    const elMessage = document.querySelector('.message-changes')
+    elMessage.classList.add('is-visible')
+    elMessage.innerText = txt
+    gMessageTimeOut = setTimeout(() => {
+        elMessage.innerText = ''
+        elMessage.classList.remove('is-visible')
+    }, 2000)
 }

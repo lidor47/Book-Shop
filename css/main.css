@@ -78,3 +78,15 @@ tbody tr:nth-child(even) {
     max-height: 20vh;
     height: auto;
 }
+
+.message-changes {
+    display: none;
+}
+
+.message-changes.is-visible {
+    display: block;
+    padding: 7px;
+    width: 400px;
+    background-color: rgba(49, 220, 112, 0.15);
+    ;
+}
