@@ -9,6 +9,11 @@
 </head>
 
 <body onload="onInit()">
+    <section class="book-filter">
+        <input type="text" oninput="onSetFilter(this.value)">
+        <button class="clear-btn" onclick="onClear()">Clear</button>
+    </section>
+
     <table>
         <thead>
             <tr>

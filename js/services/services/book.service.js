@@ -59,3 +59,10 @@ function readBook(bookId) {
 function _saveBooks() {
     saveToStorage(STORAGE_KEY, gBooks)
 }
+
+function setFilter(txt) {
+    const bookFilter = gBooks.filter(book => {
+        return book.title.toLowerCase().startsWith(txt.toLowerCase())
+    })
+    return bookFilter
+}

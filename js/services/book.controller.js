@@ -4,9 +4,9 @@ function onInit() {
     render()
 }
 
-function render() {
+function render(filteredBooks) {
     // console.log('Hey and Hello World')
-    const books = getBooks()
+    const books = (!filteredBooks) ? getBooks() : filteredBooks
     var strHTML = books.map(book => {
         return `<tr>
                 <td>${book.title}</td>
@@ -68,4 +68,17 @@ function onReadBook(elBtn) {
 function closeModal() {
     const elModal = document.querySelector('.modal.open')
     elModal.classList.remove('open')
+}
+
+function onSetFilter(elText) {
+    const bookFilter = setFilter(elText)
+
+    render(bookFilter)
+}
+
+function onClear() {
+    const elInput = document.querySelector('.book-filter input')
+    elInput.value = ''
+
+    render()
 }
