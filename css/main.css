@@ -90,3 +90,9 @@ tbody tr:nth-child(even) {
     background-color: rgba(49, 220, 112, 0.15);
     ;
 }
+
+.book-stat {
+    background-color: rgba(163, 193, 245, 0.4);
+    padding: 5px 10px;
+    margin: 0;
+}

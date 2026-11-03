@@ -66,3 +66,17 @@ function setFilter(txt) {
     })
     return bookFilter
 }
+
+function getExpensiveBookCount() {
+    const expensive = gBooks.filter(book => book.price > 200)
+    return expensive.length
+}
+function getAverageBookCount() {
+    const average = gBooks.filter(book => book.price >= 80 && book.price <= 200)
+    return average.length
+}
+
+function getCheapBookCount() {
+    const cheap = gBooks.filter(book => book.price < 80)
+    return cheap.length
+}

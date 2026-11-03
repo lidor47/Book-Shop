@@ -4,6 +4,7 @@ var gMessageTimeOut
 
 function onInit() {
     render()
+    renderStat()
 }
 
 function render(filteredBooks) {
@@ -29,6 +30,7 @@ function onRemoveBook(elBtn) {
     removeBook(elBtn.dataset.id)
 
     render()
+    renderStat()
     showSuccessMessage('The book was removed successfully.')
 
 }
@@ -40,6 +42,7 @@ function onUpdateBook(elBtn) {
     if (newPrice !== null && !isNaN(newPrice) && newPrice.trim() !== '') {
         updatePrice(elBtn.dataset.id, +newPrice)
         render()
+        renderStat()
         showSuccessMessage('The book was updated successfully.')
     }
 }
@@ -51,6 +54,7 @@ function onAddBook() {
         if (price !== null && !isNaN(price) && price.trim() !== '') {
             addBook(bookTitle, +price)
             render()
+            renderStat()
             showSuccessMessage('The book was added successfully.')
         }
     }
@@ -98,4 +102,10 @@ function showSuccessMessage(txt) {
         elMessage.innerText = ''
         elMessage.classList.remove('is-visible')
     }, 2000)
+}
+
+function renderStat() {
+    document.querySelector('.stat-expensive').innerText = getExpensiveBookCount()
+    document.querySelector('.stat-average').innerText = getAverageBookCount()
+    document.querySelector('.stat-cheap').innerText = getCheapBookCount()
 }
