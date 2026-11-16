@@ -9,40 +9,43 @@
 </head>
 
 <body onload="onInit()">
-    <section class="book-filter">
-        <input type="text" oninput="onSetFilter(this.value)">
-        <button class="clear-btn" onclick="onClear()">Clear</button>
-    </section>
+    <div class="layout">
 
-    <table>
-        <thead>
-            <tr>
-                <th>Title</th>
-                <th>Price</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody class="books-list"></tbody>
-    </table>
+        <section class="book-filter">
+            <button class="add-btn" onclick="onAddBook()">Add</button>
+            <input type="text" oninput="onSetFilter(this.value)">
+            <button class="clear-btn" onclick="onClear()">Clear</button>
+        </section>
 
-    <p class="message-changes"></p>
-    <button class="add-btn" onclick="onAddBook()">Add</button>
+        <table class="book-container">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody class="books-list"></tbody>
+        </table>
 
-    <div class="modal">
-        <div class="modal-content">
-            <div class="details">
-                <h2>Book Title</h2>
-                <p>Price</p>
-                <img src="" alt="book">
+        <p class="message-changes"></p>
+
+        <div class="modal">
+            <div class="modal-content">
+                <div class="details">
+                    <h2>Book Title</h2>
+                    <p>Price</p>
+                    <img src="" alt="book">
+                </div>
+                <button class="close-btn" onclick="closeModal()">X</button>
             </div>
-            <button class="close-btn" onclick="closeModal()">X</button>
         </div>
+        <footer class="book-stat">
+            <p> Expensive: <span class="stat-expensive"></span></p>
+            <p> Average: <span class="stat-average"></span></p>
+            <p> Cheap: <span class="stat-cheap"></span></p>
+        </footer>
     </div>
-    <footer class="book-stat">
-        <p> Expensive: <span class="stat-expensive"></span></p>
-        <p> Average: <span class="stat-average"></span></p>
-        <p> Cheap: <span class="stat-cheap"></span></p>
-    </footer>
 
 
     <script src="js/services/services/utils-service.js"></script>
