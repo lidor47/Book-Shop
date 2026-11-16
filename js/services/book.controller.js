@@ -4,7 +4,6 @@ var gMessageTimeOut
 
 function onInit() {
     render()
-    renderStat()
 }
 
 function render(filteredBooks) {
@@ -12,16 +11,18 @@ function render(filteredBooks) {
     const books = (!filteredBooks) ? getBooks() : filteredBooks
     var strHTML = books.map(book => {
         return `<tr>
-                <td>${book.title}</td>
-                <td>${book.price}</td>
-                <td>
-                    <button class="read-btn" data-id="${book.id}" onclick="onReadBook(this)">Read</button>
-                    <button class="update-btn" data-id="${book.id}" onclick="onUpdateBook(this)">Update</button>
-                    <button class="delete-btn" data-id="${book.id}" onclick="onRemoveBook(this)">Delete</button>
-                </td>
-            </tr>`
+        <td>${book.title}</td>
+        <td>${book.price}</td>
+        <td>
+        <button class="read-btn" data-id="${book.id}" onclick="onReadBook(this)">Read</button>
+        <button class="update-btn" data-id="${book.id}" onclick="onUpdateBook(this)">Update</button>
+        <button class="delete-btn" data-id="${book.id}" onclick="onRemoveBook(this)">Delete</button>
+        </td>
+        <td>${book.rating}</td>
+        </tr>`
     })
     document.querySelector('.books-list').innerHTML = strHTML.join('')
+    renderStat()
 }
 
 function onRemoveBook(elBtn) {
@@ -67,7 +68,8 @@ function onReadBook(elBtn) {
     // console.log('obj book: ', bookModal)
     // document.querySelector('.details').textContent = bookModal
     document.querySelector('.details h2').textContent = book.title
-    document.querySelector('.details p').textContent = `price: ${book.price}`
+    document.querySelector('.details .book-price').textContent = `price: ${book.price}`
+    document.querySelector('.details .book-rating').textContent = `Rating: ${book.rating}`
     document.querySelector('.details img').src = book.imgUrl
 
     const elModal = document.querySelector('.modal')

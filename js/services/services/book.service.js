@@ -24,7 +24,8 @@ function getBook(txt, price, imgUrl) {
         id: 'b' + getRandomInt(0, 401),
         title: txt,
         price,
-        imgUrl
+        imgUrl,
+        rating: getRandomInt(1, 6)
     }
 }
 
