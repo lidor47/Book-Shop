@@ -13,9 +13,7 @@ function onInit() {
 }
 
 function renderBooks(booksList) {
-    // console.log('Hey and Hello World')
-    const books = (!booksList) ? getBooks() : booksList
-    var strHTML = books.map(book => {
+    var strHTML = booksList.map(book => {
         return `<tr>
         <td>${book.title}</td>
         <td>${book.price}</td>
