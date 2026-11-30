@@ -6,38 +6,16 @@ const gQueryOptions = {
     page: { idx: 0, size: 5 }
 }
 var gBookToEdit
+var gRatingToEdit
 
 
 function onInit() {
     readQueryParams()
     renderBookList()
 }
-
-function renderBooks(booksList) {
-    var strHTML = booksList.map(book => {
-        return `<tr>
-        <td>${book.title}</td>
-        <td>${book.price}</td>
-        <td>
-        <button class="read-btn" data-id="${book.id}" onclick="onReadBook(this)">Read</button>
-        <button class="update-btn" data-id="${book.id}" onclick="onUpdateBook(this)">Update</button>
-        <button class="delete-btn" data-id="${book.id}" onclick="onRemoveBook(this)">Delete</button>
-        </td>
-        <td>${book.rating}/5</td>
-        </tr>`
-    })
-    document.querySelector('.books-list').innerHTML = strHTML.join('')
-    renderStat()
-}
-
-function onRemoveBook(elBtn) {
-    console.log('remove')
-    console.log('elbtn', elBtn.dataset.id)
-    removeBook(elBtn.dataset.id)
-
-    renderBookList()
-    showSuccessMessage('The book was removed successfully.')
-
+function onAddBook() {
+    const elModal = document.querySelector('.book-edit-modal')
+    elModal.showModal()
 }
 
 function onUpdateBook(elBtn) {
@@ -56,10 +34,33 @@ function onUpdateBook(elBtn) {
     const elModal = document.querySelector('.book-edit-modal')
     elModal.showModal()
 }
+function onRemoveBook(elBtn) {
+    console.log('remove')
+    console.log('elbtn', elBtn.dataset.id)
+    removeBook(elBtn.dataset.id)
 
-function onAddBook() {
-    const elModal = document.querySelector('.book-edit-modal')
-    elModal.showModal()
+    renderBookList()
+    showSuccessMessage('The book was removed successfully.')
+
+}
+function onReadBook(elBtn) {
+    const book = getBookById(elBtn.dataset.id)
+    // console.log('book for read: ', book)
+    // const bookModal = JSON.stringify(book, null, 2)
+    // console.log('obj book: ', bookModal)
+    // document.querySelector('.details').textContent = bookModal
+    document.querySelector('.details h2').textContent = book.title
+    document.querySelector('.details .book-price').textContent = `price: ${book.price}`
+    document.querySelector('.details .book-rating').textContent = `Rating: ${book.rating}/5`
+    document.querySelector('.details img').src = book.imgUrl
+
+    const elModal = document.querySelector('.modal')
+    elModal.classList.add('open')
+}
+
+function closeModal() {
+    const elModal = document.querySelector('.modal.open')
+    elModal.classList.remove('open')
 }
 
 function onSaveBook(ev) {
@@ -88,6 +89,10 @@ function onSaveBook(ev) {
     }
 }
 
+function onCloseBookEditModal() {
+    document.querySelector('.book-edit-modal').close()
+}
+
 function resetBookEditModal() {
     const elForm = document.querySelector('.book-edit-modal form')
     elForm.reset()
@@ -96,38 +101,6 @@ function resetBookEditModal() {
     gBookToEdit = null
 }
 
-function onCloseBookEditModal() {
-    document.querySelector('.book-edit-modal').close()
-}
-
-function onReadBook(elBtn) {
-    const book = getBookById(elBtn.dataset.id)
-    // console.log('book for read: ', book)
-    // const bookModal = JSON.stringify(book, null, 2)
-    // console.log('obj book: ', bookModal)
-    // document.querySelector('.details').textContent = bookModal
-    document.querySelector('.details h2').textContent = book.title
-    document.querySelector('.details .book-price').textContent = `price: ${book.price}`
-    document.querySelector('.details .book-rating').textContent = `Rating: ${book.rating}/5`
-    document.querySelector('.details img').src = book.imgUrl
-
-    const elModal = document.querySelector('.modal')
-    elModal.classList.add('open')
-
-}
-
-function closeModal() {
-    const elModal = document.querySelector('.modal.open')
-    elModal.classList.remove('open')
-}
-
-function renderBookList() {
-    const filteredBooks = filterBooks(gQueryOptions.filterBy)
-    const sortedBooks = sortBooks(gQueryOptions.sortBy, filteredBooks)
-    const pageBounds = getPageBounds(gQueryOptions)
-    const paginatedBooks = sortedBooks.slice(pageBounds.start, pageBounds.end)
-    renderBooks(paginatedBooks)
-}
 
 function onSetFilterBy(filterBy) {
     if (filterBy.title !== undefined) {
@@ -136,6 +109,18 @@ function onSetFilterBy(filterBy) {
     else if (filterBy.minRating !== undefined) {
         gQueryOptions.filterBy.minRating = filterBy.minRating
     }
+    gQueryOptions.page.idx = 0
+    renderBookList()
+    setQueryParams()
+}
+
+function onClearFilters() {
+    const elInput = document.querySelector('.book-filter input')
+    elInput.value = ''
+    const elSelect = document.querySelector('.book-filter select')
+    elSelect.value = '1'
+    gQueryOptions.filterBy.title = ''
+    gQueryOptions.filterBy.minRating = 1
     gQueryOptions.page.idx = 0
     renderBookList()
     setQueryParams()
@@ -156,33 +141,32 @@ function onSetSortBy() {
 
 }
 
-function onClearFilters() {
-    const elInput = document.querySelector('.book-filter input')
-    elInput.value = ''
-    const elSelect = document.querySelector('.book-filter select')
-    elSelect.value = '1'
-    gQueryOptions.filterBy.title = ''
-    gQueryOptions.filterBy.minRating = 1
-    gQueryOptions.page.idx = 0
+function onNextPage() {
+    const pageCount = getPageCount(gQueryOptions)
+    if (!pageCount) return
+
+    if (gQueryOptions.page.idx === pageCount - 1) {
+        gQueryOptions.page.idx = 0
+    } else {
+        gQueryOptions.page.idx++
+    }
+
     renderBookList()
     setQueryParams()
 }
 
-function showSuccessMessage(txt) {
-    if (gMessageTimeOut) clearTimeout(gMessageTimeOut)
-    const elMessage = document.querySelector('.message-changes')
-    elMessage.classList.add('is-visible')
-    elMessage.innerText = txt
-    gMessageTimeOut = setTimeout(() => {
-        elMessage.innerText = ''
-        elMessage.classList.remove('is-visible')
-    }, 2000)
-}
-
-function renderStat() {
-    document.querySelector('.stat-expensive').innerText = getExpensiveBookCount()
-    document.querySelector('.stat-average').innerText = getAverageBookCount()
-    document.querySelector('.stat-cheap').innerText = getCheapBookCount()
+function onPrevPage() {
+    const pageCount = getPageCount(gQueryOptions)
+    console.log('Current page idx:', gQueryOptions.page.idx)
+    if (!pageCount) return
+    if (gQueryOptions.page.idx === 0) {
+        gQueryOptions.page.idx = pageCount - 1
+    } else {
+        gQueryOptions.page.idx--
+    }
+    console.log('Current page idx:', gQueryOptions.page.idx)
+    renderBookList()
+    setQueryParams()
 }
 
 function readQueryParams() {
@@ -243,30 +227,44 @@ function setQueryParams() {
     window.history.pushState({ path: newUrl }, '', newUrl)
 }
 
-function onNextPage() {
-    const pageCount = getPageCount(gQueryOptions)
-    if (!pageCount) return
-
-    if (gQueryOptions.page.idx === pageCount - 1) {
-        gQueryOptions.page.idx = 0
-    } else {
-        gQueryOptions.page.idx++
-    }
-
-    renderBookList()
-    setQueryParams()
+function renderBookList() {
+    const filteredBooks = filterBooks(gQueryOptions.filterBy)
+    const sortedBooks = sortBooks(gQueryOptions.sortBy, filteredBooks)
+    const pageBounds = getPageBounds(gQueryOptions)
+    const paginatedBooks = sortedBooks.slice(pageBounds.start, pageBounds.end)
+    renderBooks(paginatedBooks)
 }
 
-function onPrevPage() {
-    const pageCount = getPageCount(gQueryOptions)
-    console.log('Current page idx:', gQueryOptions.page.idx)
-    if (!pageCount) return
-    if (gQueryOptions.page.idx === 0) {
-        gQueryOptions.page.idx = pageCount - 1
-    } else {
-        gQueryOptions.page.idx--
-    }
-    console.log('Current page idx:', gQueryOptions.page.idx)
-    renderBookList()
-    setQueryParams()
+function renderBooks(booksList) {
+    var strHTML = booksList.map(book => {
+        return `<tr>
+        <td>${book.title}</td>
+        <td>${book.price}</td>
+        <td>
+        <button class="read-btn" data-id="${book.id}" onclick="onReadBook(this)">Read</button>
+        <button class="update-btn" data-id="${book.id}" onclick="onUpdateBook(this)">Update</button>
+        <button class="delete-btn" data-id="${book.id}" onclick="onRemoveBook(this)">Delete</button>
+        </td>
+        <td>${book.rating}/5</td>
+        </tr>`
+    })
+    document.querySelector('.books-list').innerHTML = strHTML.join('')
+    renderStat()
+}
+
+function renderStat() {
+    document.querySelector('.stat-expensive').innerText = getExpensiveBookCount()
+    document.querySelector('.stat-average').innerText = getAverageBookCount()
+    document.querySelector('.stat-cheap').innerText = getCheapBookCount()
+}
+
+function showSuccessMessage(txt) {
+    if (gMessageTimeOut) clearTimeout(gMessageTimeOut)
+    const elMessage = document.querySelector('.message-changes')
+    elMessage.classList.add('is-visible')
+    elMessage.innerText = txt
+    gMessageTimeOut = setTimeout(() => {
+        elMessage.innerText = ''
+        elMessage.classList.remove('is-visible')
+    }, 2000)
 }
