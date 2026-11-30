@@ -36,14 +36,13 @@ function removeBook(bookId) {
     _saveBooks()
 }
 
-function updatePrice(bookId, newPrice) {
-    const bookIdx = gBooks.findIndex(book => book.id === bookId)
-    if (bookIdx !== -1) {
-        const book = gBooks[bookIdx]
-        book.price = newPrice
+function updateBook(bookId, title, price) {
+    const book = getBookById(bookId)
+    if (book) {
+        book.title = title
+        book.price = price
+        _saveBooks()
     }
-
-    _saveBooks()
 }
 
 function addBook(txt, price) {
@@ -52,7 +51,7 @@ function addBook(txt, price) {
     _saveBooks()
 }
 
-function readBook(bookId) {
+function getBookById(bookId) {
     const book = gBooks.find(book => book.id === bookId)
     return book
 }

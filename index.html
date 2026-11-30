@@ -16,7 +16,7 @@
                 <legend>Filter & Sorting</legend>
 
                 <div class="filter-by">
-                    <button class="add-btn" onclick="onAddBook()">Add Book</button>
+                    <button title="add-book" onclick="onAddBook()">Add Book</button>
                     <input type="text" oninput="onSetFilterBy({ title: this.value})" placeholder="Title">
                     <button class="clear-btn" onclick="onClearFilters()">Clear</button>
                     <span>Min Rating</span>
@@ -81,6 +81,20 @@
                 <button class="close-btn" onclick="closeModal()">X</button>
             </div>
         </div>
+
+        <dialog onclose="resetBookEditModal()" class="book-edit-modal">
+            <form onsubmit="onSaveBook(event)" method="dialog">
+                <h2>Add Book</h2>
+                <img src="" alt="">
+                <input type="text" placeholder="Title" required>
+                <input type="number" placeholder="Price" required>
+                <div class="actions">
+                    <button type="button" onclick="onCloseBookEditModal()">Cancel</button>
+                    <button>Save</button>
+                </div>
+            </form>
+        </dialog>
+
         <footer class="book-stat">
             <p> Expensive: <span class="stat-expensive"></span></p>
             <p> Average: <span class="stat-average"></span></p>

@@ -5,6 +5,7 @@ const gQueryOptions = {
     sortBy: {},
     page: { idx: 0, size: 5 }
 }
+var gBookToEdit
 
 
 function onInit() {
@@ -40,30 +41,67 @@ function onRemoveBook(elBtn) {
 }
 
 function onUpdateBook(elBtn) {
-    console.log('update')
-    console.log('elbtn', elBtn.dataset.id)
-    const newPrice = prompt('Enter Your Price:')
-    if (newPrice !== null && !isNaN(newPrice) && newPrice.trim() !== '') {
-        updatePrice(elBtn.dataset.id, +newPrice)
-        renderBookList()
-        showSuccessMessage('The book was updated successfully.')
-    }
+    const book = getBookById(elBtn.dataset.id)
+    const elForm = document.querySelector('.book-edit-modal form')
+    const elTitle = elForm.querySelector('input[type="text"]')
+    const elPrice = elForm.querySelector('input[type="number"]')
+    const elH2 = elForm.querySelector('h2')
+
+    elH2.innerText = 'Update Book'
+    elTitle.value = book.title
+    elPrice.value = book.price
+
+    gBookToEdit = book
+
+    const elModal = document.querySelector('.book-edit-modal')
+    elModal.showModal()
 }
 
 function onAddBook() {
-    const bookTitle = prompt('Enter The Name Of Your Book')
-    if (bookTitle !== null && bookTitle.trim() !== '') {
-        const price = prompt('Enter Your Price:')
-        if (price !== null && !isNaN(price) && price.trim() !== '') {
-            addBook(bookTitle, +price)
+    const elModal = document.querySelector('.book-edit-modal')
+    elModal.showModal()
+}
+
+function onSaveBook(ev) {
+    const elForm = document.querySelector('.book-edit-modal form')
+    const elTitle = elForm.querySelector('input[type="text"]')
+    const elPrice = elForm.querySelector('input[type="number"]')
+
+    const title = elTitle.value
+
+    if (title.trim() === '') {
+        ev.preventDefault()
+    }
+    else {
+        const price = +elPrice.value
+        if (!isNaN(price) && elPrice.value !== '') {
+            if (gBookToEdit) {
+                updateBook(gBookToEdit.id, title, price)
+                var message = 'The book was updated successfully.'
+            } else {
+                addBook(title, price)
+                message = 'The book was added successfully.'
+            }
             renderBookList()
-            showSuccessMessage('The book was added successfully.')
+            showSuccessMessage(message)
         }
     }
 }
 
+function resetBookEditModal() {
+    const elForm = document.querySelector('.book-edit-modal form')
+    elForm.reset()
+    const elH2 = elForm.querySelector('h2')
+    elH2.innerText = 'Add Book'
+    gBookToEdit = null
+}
+
+function onCloseBookEditModal() {
+    document.querySelector('.book-edit-modal').close()
+}
+
 function onReadBook(elBtn) {
-    const book = readBook(elBtn.dataset.id)
+    const book = getBookById(elBtn.dataset.id)
     // console.log('book for read: ', book)
     // const bookModal = JSON.stringify(book, null, 2)
     // console.log('obj book: ', bookModal)
