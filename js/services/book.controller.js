@@ -272,7 +272,7 @@ function renderBooks(booksList) {
         <button class="update-btn" data-id="${book.id}" onclick="onUpdateBook(this)">Update</button>
         <button class="delete-btn" data-id="${book.id}" onclick="onRemoveBook(this)">Delete</button>
         </td>
-        <td>${book.rating}/5</td>
+        <td>${getRatingStars(book.rating)}${book.rating}/5</td>
         </tr>`
     })
     document.querySelector('.books-list').innerHTML = strHTML.join('')
@@ -283,6 +283,11 @@ function renderStat() {
     document.querySelector('.stat-expensive').innerText = getExpensiveBookCount()
     document.querySelector('.stat-average').innerText = getAverageBookCount()
     document.querySelector('.stat-cheap').innerText = getCheapBookCount()
+}
+
+function getRatingStars(rating) {
+    const star = '⭐'
+    return star.repeat(rating)
 }
 
 function showSuccessMessage(txt) {
