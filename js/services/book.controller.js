@@ -168,6 +168,27 @@ function onSetSortBy() {
 
 }
 
+function onSortByHeader(sortField) {
+    const sortDir = gQueryOptions.sortBy[sortField] === 1 ? -1 : 1
+
+    gQueryOptions.sortBy = { [sortField]: sortDir }
+    gQueryOptions.page.idx = 0
+    renderBookList()
+    setQueryParams()
+}
+
+function renderPlusOrMinus() {
+    const elThs = document.querySelectorAll('[data-sort]')
+    elThs.forEach((elTh) => {
+        elTh.innerText = elTh.dataset.sort
+        if (gQueryOptions.sortBy[elTh.dataset.sort] === 1) {
+            elTh.innerText = `+${elTh.dataset.sort}`
+        } else if (gQueryOptions.sortBy[elTh.dataset.sort] === -1) {
+            elTh.innerText = `-${elTh.dataset.sort}`
+        }
+    })
+}
+
 function onNextPage() {
     const pageCount = getPageCount(gQueryOptions)
     if (!pageCount) return
@@ -260,6 +281,7 @@ function renderBookList() {
     const pageBounds = getPageBounds(gQueryOptions)
     const paginatedBooks = sortedBooks.slice(pageBounds.start, pageBounds.end)
     renderBooks(paginatedBooks)
+    renderPlusOrMinus()
 }
 
 function renderBooks(booksList) {

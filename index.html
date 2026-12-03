@@ -59,10 +59,10 @@
         <table class="book-container">
             <thead>
                 <tr>
-                    <th>Title</th>
-                    <th>Price</th>
+                    <th data-sort="title" onclick="onSortByHeader('title')">Title</th>
+                    <th data-sort="price" onclick="onSortByHeader('price')">Price</th>
                     <th>Actions</th>
-                    <th>Rating</th>
+                    <th data-sort="rating" onclick="onSortByHeader('rating')">Rating</th>
                 </tr>
             </thead>
             <tbody class="books-list"></tbody>

@@ -126,3 +126,7 @@ tbody tr:nth-child(even) {
 .rating-edit.hidden {
     display: none;
 }
+
+[data-sort] {
+    text-transform: capitalize;
+}
