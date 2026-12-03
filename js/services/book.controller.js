@@ -23,17 +23,41 @@ function onUpdateBook(elBtn) {
     const elForm = document.querySelector('.book-edit-modal form')
     const elTitle = elForm.querySelector('input[type="text"]')
     const elPrice = elForm.querySelector('input[type="number"]')
+    const elRating = elForm.querySelector('.rating-edit')
+    elRating.classList.remove('hidden')
+    const elRatingSpan = elForm.querySelector('.rating-edit .rating-num')
     const elH2 = elForm.querySelector('h2')
 
     elH2.innerText = 'Update Book'
     elTitle.value = book.title
     elPrice.value = book.price
+    elRatingSpan.innerText = book.rating
 
     gBookToEdit = book
+    gRatingToEdit = book.rating
 
     const elModal = document.querySelector('.book-edit-modal')
     elModal.showModal()
 }
+
+function onIncreaseRating(num) {
+    console.log('success')
+    if (gRatingToEdit < num) gRatingToEdit++
+    renderRating()
+
+}
+
+function onDowngradeRating(num) {
+    if (gRatingToEdit > num) gRatingToEdit--
+    renderRating()
+}
+
+function renderRating() {
+    const elForm = document.querySelector('.book-edit-modal form')
+    const elRating = elForm.querySelector('.rating-edit .rating-num')
+    elRating.innerText = gRatingToEdit
+}
+
 function onRemoveBook(elBtn) {
     console.log('remove')
     console.log('elbtn', elBtn.dataset.id)
@@ -77,7 +101,7 @@ function onSaveBook(ev) {
         const price = +elPrice.value
         if (!isNaN(price) && elPrice.value !== '') {
             if (gBookToEdit) {
-                updateBook(gBookToEdit.id, title, price)
+                updateBook(gBookToEdit.id, title, price, gRatingToEdit)
                 var message = 'The book was updated successfully.'
             } else {
                 addBook(title, price)
@@ -96,9 +120,12 @@ function onCloseBookEditModal() {
 function resetBookEditModal() {
     const elForm = document.querySelector('.book-edit-modal form')
     elForm.reset()
+    const elRating = elForm.querySelector('.rating-edit')
+    elRating.classList.add('hidden')
     const elH2 = elForm.querySelector('h2')
     elH2.innerText = 'Add Book'
     gBookToEdit = null
+    gRatingToEdit = null
 }
 
 

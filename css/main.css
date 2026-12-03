@@ -122,3 +122,7 @@ tbody tr:nth-child(even) {
     background-color: rgba(49, 220, 112, 0.15);
     ;
 }
+
+.rating-edit.hidden {
+    display: none;
+}

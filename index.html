@@ -88,6 +88,12 @@
                 <img src="" alt="">
                 <input type="text" placeholder="Title" required>
                 <input type="number" placeholder="Price" required>
+                <div class="rating-edit hidden">
+                    <span>Rating</span>
+                    <button type="button" onclick="onDowngradeRating(1)">-</button>
+                    <span class="rating-num"></span>
+                    <button type="button" onclick="onIncreaseRating(5)">+</button>
+                </div>
                 <div class="actions">
                     <button type="button" onclick="onCloseBookEditModal()">Cancel</button>
                     <button>Save</button>

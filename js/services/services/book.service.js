@@ -36,11 +36,12 @@ function removeBook(bookId) {
     _saveBooks()
 }
 
-function updateBook(bookId, title, price) {
+function updateBook(bookId, title, price, rating) {
     const book = getBookById(bookId)
     if (book) {
         book.title = title
         book.price = price
+        book.rating = rating
         _saveBooks()
     }
 }
