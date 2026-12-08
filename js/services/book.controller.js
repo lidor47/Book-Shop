@@ -175,6 +175,7 @@ function onSortByHeader(sortField) {
     gQueryOptions.page.idx = 0
     renderBookList()
     setQueryParams()
+    renderQueryParams()
 }
 
 function renderPlusOrMinus() {
@@ -224,30 +225,19 @@ function readQueryParams() {
         minRating: +queryParams.get('minRating') || 1
     }
 
-    // if (queryParams.get('sortBy')) {
-    //     const prop = queryParams.get('sortBy')
-    //     const dir = queryParams.get('sortDir')
-    //     gQueryOptions.sortBy[prop] = dir
-    // }
+    if (queryParams.get('sortBy')) {
+        const prop = queryParams.get('sortBy')
+        const dir = queryParams.get('sortDir')
+        gQueryOptions.sortBy[prop] = +dir
+    }
 
-    // if (queryParams.get('pageIdx')) {
-    //     gQueryOptions.page.idx = +queryParams.get('pageIdx')
-    //     gQueryOptions.page.size = +queryParams.get('pageSize')
-    // }
+    if (queryParams.get('pageIdx')) {
+        gQueryOptions.page.idx = +queryParams.get('pageIdx')
+        if (queryParams.get('pageSize')) {
+            gQueryOptions.page.size = +queryParams.get('pageSize')
+        }
+    }
     renderQueryParams()
-}
-
-function renderQueryParams() {
-
-    document.querySelector('.book-filter input[type="text"]').value = gQueryOptions.filterBy.title
-    document.querySelector('.book-filter select').value = gQueryOptions.filterBy.minRating
-
-    // const sortKeys = Object.keys(gQueryOptions.sortBy)
-    // const sortBy = sortKeys[0]
-    // const dir = gQueryOptions.sortBy[sortKeys[0]]
-
-    // document.querySelector('.sort-by select').value = sortBy || ''
-    // document.querySelector('.sort-by .sort-desc').checked = (dir === '-1') ? true : false
 }
 
 function setQueryParams() {
@@ -256,16 +246,16 @@ function setQueryParams() {
     queryParams.set('title', gQueryOptions.filterBy.title)
     queryParams.set('minRating', gQueryOptions.filterBy.minRating)
 
-    // const sortKeys = Object.keys(gQueryOptions.sortBy)
-    // if (sortKeys.length) {
-    //     queryParams.set('sortBy', sortKeys[0])
-    //     queryParams.set('sortDir', gQueryOptions.sortBy[sortKeys[0]])
-    // }
+    const sortKeys = Object.keys(gQueryOptions.sortBy)
+    if (sortKeys.length) {
+        queryParams.set('sortBy', sortKeys[0])
+        queryParams.set('sortDir', gQueryOptions.sortBy[sortKeys[0]])
+    }
 
-    // if (gQueryOptions.page) {
-    //     queryParams.set('pageIdx', gQueryOptions.page.idx)
-    //     queryParams.set('pageSize', gQueryOptions.page.size)
-    // }
+    if (gQueryOptions.page) {
+        queryParams.set('pageIdx', gQueryOptions.page.idx)
+        queryParams.set('pageSize', gQueryOptions.page.size)
+    }
 
     const newUrl =
         window.location.protocol + "//" +
@@ -273,6 +263,20 @@ function setQueryParams() {
         window.location.pathname + '?' + queryParams.toString()
 
     window.history.pushState({ path: newUrl }, '', newUrl)
+}
+
+function renderQueryParams() {
+
+    document.querySelector('.book-filter input[type="text"]').value = gQueryOptions.filterBy.title
+    document.querySelector('.book-filter select').value = gQueryOptions.filterBy.minRating
+
+    const sortKeys = Object.keys(gQueryOptions.sortBy)
+    const sortBy = sortKeys[0]
+    const dir = gQueryOptions.sortBy[sortKeys[0]]
+
+    document.querySelector('.sort-by select').value = sortBy || ''
+    document.querySelector('.sort-by .sort-desc').checked = (dir === -1)
+    document.querySelector('.sort-by .sort-asce').checked = (dir === 1)
 }
 
 function renderBookList() {
