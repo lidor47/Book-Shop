@@ -22,8 +22,9 @@ function onAddBook() {
     elModal.showModal()
 }
 
-function onUpdateBook(elBtn) {
-    const book = getBookById(elBtn.dataset.id)
+function onUpdateBook(bookId) {
+    const book = getBookById(bookId)
+    if (!book) return
     const elForm = document.querySelector('.book-edit-modal form')
     const elTitle = elForm.querySelector('input[type="text"]')
     const elPrice = elForm.querySelector('input[type="number"]')
@@ -42,6 +43,11 @@ function onUpdateBook(elBtn) {
 
     const elModal = document.querySelector('.book-edit-modal')
     elModal.showModal()
+}
+
+function onEditBook(bookId) {
+    closeModal()
+    onUpdateBook(bookId)
 }
 
 function onIncreaseRating(num) {
@@ -311,7 +317,7 @@ function renderBooks(booksList) {
         <td>${book.price}</td>
         <td>
         <button class="read-btn" data-id="${book.id}" onclick="onReadBook(this.dataset.id)">Read</button>
-        <button class="update-btn" data-id="${book.id}" onclick="onUpdateBook(this)">Update</button>
+        <button class="update-btn" data-id="${book.id}" onclick="onUpdateBook(this.dataset.id)">Update</button>
         <button class="delete-btn" data-id="${book.id}" onclick="onRemoveBook(this)">Delete</button>
         </td>
         <td>${getRatingStars(book.rating)}${book.rating}/5</td>
