@@ -3,15 +3,19 @@ var gMessageTimeOut
 const gQueryOptions = {
     filterBy: { title: '', minRating: 1 },
     sortBy: {},
-    page: { idx: 0, size: 5 }
+    page: { idx: 0, size: 5 },
+    bookId: null
 }
 var gBookToEdit
 var gRatingToEdit
 
 
+// TODO: Sync URL and modal state on browser Back/Forward navigation
 function onInit() {
-    readQueryParams()
+    getBooks()
+    const bookId = readQueryParams()
     renderBookList()
+    if (bookId) onReadBook(bookId)
 }
 function onAddBook() {
     const elModal = document.querySelector('.book-edit-modal')
@@ -67,8 +71,11 @@ function onRemoveBook(elBtn) {
     showSuccessMessage('The book was removed successfully.')
 
 }
-function onReadBook(elBtn) {
-    const book = getBookById(elBtn.dataset.id)
+function onReadBook(bookId) {
+    const book = getBookById(bookId)
+    console.log('bookID: ', bookId)
+    if (!book) return
+    gQueryOptions.bookId = bookId
     // console.log('book for read: ', book)
     // const bookModal = JSON.stringify(book, null, 2)
     // console.log('obj book: ', bookModal)
@@ -80,11 +87,14 @@ function onReadBook(elBtn) {
 
     const elModal = document.querySelector('.modal')
     elModal.classList.add('open')
+    setQueryParams()
 }
 
 function closeModal() {
     const elModal = document.querySelector('.modal.open')
     elModal.classList.remove('open')
+    gQueryOptions.bookId = null
+    setQueryParams()
 }
 
 function onSaveBook(ev) {
@@ -237,7 +247,9 @@ function readQueryParams() {
             gQueryOptions.page.size = +queryParams.get('pageSize')
         }
     }
+
     renderQueryParams()
+    return queryParams.get('bookId')
 }
 
 function setQueryParams() {
@@ -255,6 +267,10 @@ function setQueryParams() {
     if (gQueryOptions.page) {
         queryParams.set('pageIdx', gQueryOptions.page.idx)
         queryParams.set('pageSize', gQueryOptions.page.size)
+    }
+
+    if (gQueryOptions.bookId) {
+        queryParams.set('bookId', gQueryOptions.bookId)
     }
 
     const newUrl =
@@ -294,7 +310,7 @@ function renderBooks(booksList) {
         <td>${book.title}</td>
         <td>${book.price}</td>
         <td>
-        <button class="read-btn" data-id="${book.id}" onclick="onReadBook(this)">Read</button>
+        <button class="read-btn" data-id="${book.id}" onclick="onReadBook(this.dataset.id)">Read</button>
         <button class="update-btn" data-id="${book.id}" onclick="onUpdateBook(this)">Update</button>
         <button class="delete-btn" data-id="${book.id}" onclick="onRemoveBook(this)">Delete</button>
         </td>
