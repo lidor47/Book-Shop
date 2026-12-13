@@ -130,3 +130,12 @@ tbody tr:nth-child(even) {
 [data-sort] {
     text-transform: capitalize;
 }
+
+.advanced-pagination .active {
+    background-color: rgb(254, 255, 255);
+    border-color: aqua;
+    border-radius: 30%;
+    color: rgb(241, 2, 2);
+    font-weight: bold;
+
+}

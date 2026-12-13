@@ -234,6 +234,12 @@ function onPrevPage() {
     setQueryParams()
 }
 
+function onPageNumber(pageIdx) {
+    gQueryOptions.page.idx = pageIdx
+    renderBookList()
+    setQueryParams()
+}
+
 function readQueryParams() {
     const queryParams = new URLSearchParams(window.location.search)
     gQueryOptions.filterBy = {
@@ -308,6 +314,7 @@ function renderBookList() {
     const paginatedBooks = sortedBooks.slice(pageBounds.start, pageBounds.end)
     renderBooks(paginatedBooks)
     renderPlusOrMinus()
+    renderPageButtons(gQueryOptions)
 }
 
 function renderBooks(booksList) {
@@ -331,6 +338,16 @@ function renderStat() {
     document.querySelector('.stat-expensive').innerText = getExpensiveBookCount()
     document.querySelector('.stat-average').innerText = getAverageBookCount()
     document.querySelector('.stat-cheap').innerText = getCheapBookCount()
+}
+
+function renderPageButtons(options) {
+    const pageCount = getPageCount(options)
+    var strHTML = ''
+    for (var i = 0; i < pageCount; i++) {
+        const activeClass = options.page.idx === i ? 'class="active"' : ''
+        strHTML += `<button title="page ${i + 1}" ${activeClass} onclick = "onPageNumber(${i})" >${i + 1}</button >`
+    }
+    document.querySelector('.advanced-pagination').innerHTML = strHTML
 }
 
 function getRatingStars(rating) {
