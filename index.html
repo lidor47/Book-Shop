@@ -11,6 +11,8 @@
 <body onload="onInit()">
     <div class="layout">
 
+        <h1>Book Shop</h1>
+
         <section class="book-filter">
             <fieldset>
                 <legend>Filter & Sorting</legend>
@@ -49,13 +51,12 @@
                 </div>
             </fieldset>
         </section>
-        <section>
-            <div class="action">
-                <button title="Next Page" onclick="onNextPage()">Next Page</button>
-                <nav class="advanced-pagination"></nav>
-                <button title="Prev Page" onclick="onPrevPage()">Prev Page</button>
-            </div>
-        </section>
+
+        <div class="pagination">
+            <button title="Next Page" onclick="onNextPage()">⏩</button>
+            <nav class="advanced-pagination"></nav>
+            <button title="Prev Page" onclick="onPrevPage()">⏪</button>
+        </div>
 
         <table class="book-container">
             <thead>

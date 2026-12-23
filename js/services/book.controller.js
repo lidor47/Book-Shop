@@ -17,6 +17,7 @@ function onInit() {
     renderBookList()
     if (bookId) onReadBook(bookId)
 }
+
 function onAddBook() {
     const elModal = document.querySelector('.book-edit-modal')
     elModal.showModal()
@@ -77,6 +78,7 @@ function onRemoveBook(elBtn) {
     showSuccessMessage('The book was removed successfully.')
 
 }
+
 function onReadBook(bookId) {
     const book = getBookById(bookId)
     console.log('bookID: ', bookId)
@@ -143,7 +145,6 @@ function resetBookEditModal() {
     gBookToEdit = null
     gRatingToEdit = null
 }
-
 
 function onSetFilterBy(filterBy) {
     if (filterBy.title !== undefined) {

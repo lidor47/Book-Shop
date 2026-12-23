@@ -5,10 +5,11 @@
 body {
     background-color: rgb(253, 254, 255);
     margin: 0;
+    font-size: 25px;
 }
 
 table {
-    /* border: 1px solid black; */
+    border: 2px solid rgb(24, 196, 209);
     border-collapse: collapse;
 
 }
@@ -30,22 +31,37 @@ tbody tr:nth-child(even) {
     background-color: #e8e8e8;
 }
 
-.layout {
-    display: grid;
-    grid-template-rows: repeat(6, 1fr);
-    grid-template-columns: repeat(4, 1fr);
-    min-height: 100vh;
-
+tbody :hover {
+    background-color: hsl(180, 58%, 95%);
 }
 
+.layout {
+    display: grid;
+    grid-template-rows: repeat(5, auto) 1fr auto;
+    grid-template-columns: repeat(4, 1fr);
+    min-height: 100vh;
+    padding-top: 20px;
+}
+
+h1 {
+    grid-row: 1;
+    grid-column: 2 / 4;
+    text-align: center;
+    color: rgb(76, 179, 235);
+}
 
 .book-filter {
+    grid-row: 2 / 3;
     grid-column: 2 / 4;
-    grid-row: 1 / 2;
 }
 
 .book-container {
-    grid-row: 2 / 4;
+    grid-row: 3 / 5;
+    grid-column: 2 / 4;
+}
+
+.pagination {
+    grid-row: 5;
     grid-column: 2 / 4;
 }
 
@@ -129,13 +145,75 @@ tbody tr:nth-child(even) {
 
 [data-sort] {
     text-transform: capitalize;
+    cursor: pointer;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.pagination button {
+    border: none;
+    font-size: larger;
+    border-radius: 30%;
+    cursor: pointer;
+}
+
+.advanced-pagination {
+    display: flex;
+    gap: 10px;
+}
+
+.advanced-pagination button {
+    background-color: rgba(27, 231, 231, 0.299);
+    font-weight: 500;
+    font-family: cursive;
 }
 
 .advanced-pagination .active {
     background-color: rgb(254, 255, 255);
-    border-color: aqua;
-    border-radius: 30%;
     color: rgb(241, 2, 2);
     font-weight: bold;
+}
 
+.book-filter {
+    margin-bottom: 5px;
+}
+
+.book-filter fieldset {
+    background-color: rgba(0, 244, 244, 0.064);
+    padding: 15px;
+    font-weight: bold;
+}
+
+.filter-by,
+.sort-by {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.sort-by {
+    margin-top: 10px;
+}
+
+.filter-by button {
+    background-color: rgba(28, 224, 28, 0.384);
+    border: 2px solid rgba(243, 2, 2, 0.797);
+    border-radius: 15%;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.sort-by select {
+    background-color: rgba(0, 255, 255, 0.16);
+    /* color: rgb(212, 255, 0); */
+    font-weight: bolder;
+    font-size: medium;
+    font-family: 'Courier New', Courier, monospace;
+    border-radius: 10%;
 }
